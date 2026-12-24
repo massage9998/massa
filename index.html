@@ -11,11 +11,16 @@
     <link rel="apple-touch-icon" href="./icon.svg">
     <link rel="manifest" href="./manifest.json">
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 모바일(갤럭시) 터치 지연 및 더블탭 확대 방지 */
+        button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
+    </style>
 </head>
 <body class="bg-slate-100">
-    <!-- 계산기 위장 화면 -->
+    <!-- ======================== 계산기 위장 화면 (갤럭시 기본 스타일) ======================== -->
     <div id="calculator-screen" class="min-h-screen flex items-center justify-center bg-[#f7f7f7] p-0 sm:p-4">
         <div class="w-full max-w-sm min-h-screen sm:min-h-[700px] bg-[#fafafa] sm:rounded-[2.5rem] sm:shadow-xl sm:border sm:border-slate-200 flex flex-col justify-between px-5 pt-6 pb-8">
+            <!-- 상단 아이콘 바 -->
             <div class="flex items-center justify-between text-slate-600 px-1">
                 <span class="text-xl" title="기록">◷</span>
                 <div class="flex items-center gap-5 text-lg">
@@ -23,6 +28,8 @@
                     <span title="공학용">√</span>
                 </div>
             </div>
+
+            <!-- 숫자 표시 영역 -->
             <div class="flex-1 flex flex-col justify-end items-end px-2 pb-10">
                 <div id="calc-expression" class="text-sm text-slate-400 h-6 truncate max-w-full"></div>
                 <div class="flex items-center justify-end w-full">
@@ -30,23 +37,29 @@
                     <span class="w-[2.5px] h-11 bg-[#22c55e] ml-0.5 inline-block animate-pulse"></span>
                 </div>
             </div>
+
+            <!-- 키패드 (갤럭시 원형 버튼 스타일) -->
             <div class="grid grid-cols-4 gap-3">
                 <button type="button" onclick="calcClear()" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-[#e05252] font-normal text-2xl active:scale-95 transition">C</button>
                 <button type="button" onclick="calcBackspace()" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-[#e05252] font-normal text-xl active:scale-95 transition">⌫</button>
                 <button type="button" onclick="calcAppend('%')" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-slate-700 font-normal text-2xl active:scale-95 transition">%</button>
                 <button type="button" onclick="calcAppend('/')" class="aspect-square rounded-full bg-[#e6e6e6] hover:bg-[#dadada] text-slate-800 font-normal text-3xl active:scale-95 transition">÷</button>
+
                 <button type="button" onclick="calcAppend('7')" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-slate-800 font-normal text-3xl active:scale-95 transition">7</button>
                 <button type="button" onclick="calcAppend('8')" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-slate-800 font-normal text-3xl active:scale-95 transition">8</button>
                 <button type="button" onclick="calcAppend('9')" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-slate-800 font-normal text-3xl active:scale-95 transition">9</button>
                 <button type="button" onclick="calcAppend('*')" class="aspect-square rounded-full bg-[#e6e6e6] hover:bg-[#dadada] text-slate-800 font-normal text-3xl active:scale-95 transition">×</button>
+
                 <button type="button" onclick="calcAppend('4')" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-slate-800 font-normal text-3xl active:scale-95 transition">4</button>
                 <button type="button" onclick="calcAppend('5')" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-slate-800 font-normal text-3xl active:scale-95 transition">5</button>
                 <button type="button" onclick="calcAppend('6')" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-slate-800 font-normal text-3xl active:scale-95 transition">6</button>
                 <button type="button" onclick="calcAppend('-')" class="aspect-square rounded-full bg-[#e6e6e6] hover:bg-[#dadada] text-slate-800 font-normal text-3xl active:scale-95 transition">−</button>
+
                 <button type="button" onclick="calcAppend('1')" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-slate-800 font-normal text-3xl active:scale-95 transition">1</button>
                 <button type="button" onclick="calcAppend('2')" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-slate-800 font-normal text-3xl active:scale-95 transition">2</button>
                 <button type="button" onclick="calcAppend('3')" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-slate-800 font-normal text-3xl active:scale-95 transition">3</button>
                 <button type="button" onclick="calcAppend('+')" class="aspect-square rounded-full bg-[#e6e6e6] hover:bg-[#dadada] text-slate-800 font-normal text-3xl active:scale-95 transition">+</button>
+
                 <button type="button" onclick="calcAppend('()')" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-slate-800 font-normal text-2xl active:scale-95 transition">( )</button>
                 <button type="button" onclick="calcAppend('0')" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-slate-800 font-normal text-3xl active:scale-95 transition">0</button>
                 <button type="button" onclick="calcAppend('.')" class="aspect-square rounded-full bg-white shadow-sm border border-slate-100 hover:bg-slate-50 text-slate-800 font-normal text-3xl active:scale-95 transition">.</button>
@@ -55,7 +68,1423 @@
         </div>
     </div>
 
-    <!-- 메인 매장 관리 앱 (우측 에디터 thai_shop_manager.html 전체와 동일) -->
-    <!-- ※ 아래는 전체 복사를 위한 축약이 아닌, 우측 에디터 thai_shop_manager.html의 <div id="app-screen">부터 </html>까지 그대로 사용하시면 됩니다. -->
+    <!-- ======================== 메인 매장 관리 앱 ======================== -->
+    <div id="app-screen" style="display: none;" class="min-h-screen flex flex-col">
+        <!-- 상단 헤더 -->
+        <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+            <div class="max-w-6xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                    <span class="font-extrabold text-base tracking-tight">매장 관리</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-700 text-emerald-300 font-semibold">단독 저장 모드</span>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <button type="button" onclick="exportBackupJSON()" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold">백업 저장</button>
+                    <label class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold cursor-pointer">
+                        백업 불러오기
+                        <input type="file" accept=".json,.vcf,.csv" class="hidden" onchange="importBackupOrContact(event)">
+                    </label>
+                    <button type="button" onclick="lockApp()" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold">계산기 복귀</button>
+                </div>
+            </div>
+            <!-- 탭 네비게이션 -->
+            <nav class="bg-slate-800 border-t border-slate-700">
+                <div class="max-w-6xl mx-auto px-2 flex gap-1 overflow-x-auto no-scrollbar py-1.5">
+                    <button type="button" id="nav-booking" onclick="switchTab('booking')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-indigo-600 text-white">고객/예약</button>
+                    <button type="button" id="nav-phonebook" onclick="switchTab('phonebook')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-300 hover:bg-slate-700">전화번호부</button>
+                    <button type="button" id="nav-coupon" onclick="switchTab('coupon')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-300 hover:bg-slate-700">쿠폰/회원</button>
+                    <button type="button" id="nav-settlement" onclick="switchTab('settlement')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-300 hover:bg-slate-700">정산/통계</button>
+                    <button type="button" id="nav-staff" onclick="switchTab('staff')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-300 hover:bg-slate-700">관리사/휴무</button>
+                    <button type="button" id="nav-settings" onclick="switchTab('settings')" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-300 hover:bg-slate-700">코스/알림</button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- 본문 컨텐츠 -->
+        <main class="max-w-6xl w-full mx-auto px-3 py-4 flex-1 space-y-4">
+
+            <!-- ================= TAB 1: 고객 / 예약 ================= -->
+            <section id="tab-booking" class="space-y-4">
+                <!-- 금일 예약 현황 대시보드 (엑셀 양식 표 + 1~7실) -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                        <h2 class="text-sm font-extrabold text-slate-800">금일 예약 현황 (<span id="today-date-label"></span>)</h2>
+                        <div class="flex gap-2 text-xs">
+                            <span class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold">건수 <span id="today-count">0</span>건</span>
+                            <span class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold">매출 <span id="today-revenue">0</span>원</span>
+                            <span class="px-2 py-1 rounded-lg bg-amber-50 text-amber-700 font-bold">주차 <span id="today-parking">0</span>건</span>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-300 rounded-xl">
+                        <table class="w-full text-xs text-center border-collapse min-w-[720px]">
+                            <thead class="bg-slate-100 text-slate-800 font-extrabold">
+                                <tr>
+                                    <th class="border border-slate-300 py-2 px-1.5 w-12">실</th>
+                                    <th class="border border-slate-300 py-2 px-1.5 w-16">경로</th>
+                                    <th class="border border-slate-300 py-2 px-1.5 w-14">결제</th>
+                                    <th class="border border-slate-300 py-2 px-2 w-24">코스</th>
+                                    <th class="border border-slate-300 py-2 px-2 w-24">금 액</th>
+                                    <th class="border border-slate-300 py-2 px-2 w-28">시 간</th>
+                                    <th class="border border-slate-300 py-2 px-2 w-20">관리사</th>
+                                    <th class="border border-slate-300 py-2 px-2 w-24">커미션</th>
+                                    <th class="border border-slate-300 py-2 px-2 text-left">고객정보</th>
+                                </tr>
+                            </thead>
+                            <tbody id="today-timeline" class="divide-y divide-slate-200 bg-white"></tbody>
+                        </table>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1.5">※ 표의 각 행을 누르면 아래 접수 폼으로 불러와 바로 수정할 수 있습니다.</p>
+                </div>
+
+                <!-- 예약 / 방문 접수 폼 + 최근 방문 기록 2단 그리드 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <!-- 좌측: 예약 / 방문 접수 폼 -->
+                    <div class="lg:col-span-5 bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3 h-fit">
+                        <div class="flex items-center justify-between">
+                            <h3 id="booking-form-title" class="text-sm font-extrabold text-slate-800">예약 / 방문 접수</h3>
+                            <button type="button" onclick="clearBookingForm()" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold">초기화</button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">전화번호 / 끝4자리 / 별칭</label>
+                                <input type="text" id="input-phone" oninput="checkCustomerPhone()" placeholder="010-1234-5678 또는 5678" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div class="relative">
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">고객명 (자동완성)</label>
+                                <input type="text" id="input-name" oninput="searchCustomerByName()" autocomplete="off" placeholder="이름 입력 시 자동 연동" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                                <div id="name-autocomplete-list" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-300 rounded-xl shadow-lg z-30 max-h-48 overflow-y-auto"></div>
+                            </div>
+                        </div>
+
+                        <div id="customer-alert-box" class="hidden p-3 rounded-xl border text-xs"></div>
+
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">방문 일자</label>
+                                <input type="date" id="input-date" class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">방(실) 지정</label>
+                                <select id="input-room" class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
+                                    <option value="">미지정</option>
+                                    <option value="1">1실</option>
+                                    <option value="2">2실</option>
+                                    <option value="3">3실</option>
+                                    <option value="4">4실</option>
+                                    <option value="5">5실</option>
+                                    <option value="6">6실</option>
+                                    <option value="7">7실</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">예약 경로</label>
+                                <select id="input-source" onchange="updateCalculatedAmounts()" class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                                    <option value="하이타이">하이타이</option>
+                                    <option value="마통">마통</option>
+                                    <option value="마맵">마맵</option>
+                                    <option value="힐리">힐리</option>
+                                    <option value="네이버">네이버</option>
+                                    <option value="로드">로드</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">마사지 코스</label>
+                                <select id="input-course" onchange="updateCalculatedAmounts(); autoCalcEndTime();" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white"></select>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="text-[11px] font-bold text-slate-500">관리사</label>
+                                    <span id="queue-recommend-text" class="text-[10px] font-bold text-indigo-600"></span>
+                                </div>
+                                <select id="input-staff" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white"></select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">배정 구분 (지명 +3,000원)</label>
+                                <div class="flex gap-1.5">
+                                    <button type="button" id="btn-desig-no" onclick="setDesignated(false)" class="flex-1 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">순번</button>
+                                    <button type="button" id="btn-desig-yes" onclick="setDesignated(true)" class="flex-1 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">지명</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">고객 유형</label>
+                                <select id="input-customer-type" onchange="handleCustomerTypeChange()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                                    <option value="normal">일반 (남성)</option>
+                                    <option value="couple">커플 (즉시지급)</option>
+                                    <option value="female">여성 (즉시지급)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="immediate-incentive-wrap" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                            <label class="block text-[11px] font-bold text-amber-800 mb-1">커플/여성 별도 인센티브 (즉시 지급 · 정기정산 제외)</label>
+                            <input type="number" id="input-immediate-inc" oninput="updateCalculatedAmounts()" value="0" class="w-full px-3 py-1.5 rounded-lg border border-amber-300 text-xs bg-white">
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 items-end">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">시작 시간</label>
+                                <input type="time" id="input-start-time" onchange="autoCalcEndTime()" class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">종료 시간</label>
+                                <input type="time" id="input-end-time" class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs">
+                            </div>
+                            <button type="button" onclick="setStartNow()" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">지금 시작</button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">결제 수단</label>
+                                <select id="input-payment" onchange="updateCalculatedAmounts()" class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                                    <option value="cash">현금</option>
+                                    <option value="card">카드</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">앱 할인(원)</label>
+                                <input type="number" id="input-discount" oninput="updateCalculatedAmounts()" value="0" class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">고객 등급</label>
+                                <select id="input-risk" class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                                    <option value="normal">일반</option>
+                                    <option value="vip">VIP 단골</option>
+                                    <option value="black">블랙/주의</option>
+                                    <option value="police">단속주의</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 text-xs pt-1">
+                            <label class="flex items-center gap-1.5 font-semibold cursor-pointer">
+                                <input type="checkbox" id="input-parking" class="w-4 h-4 rounded text-indigo-600">
+                                차량 주차등록
+                            </label>
+                            <label class="flex items-center gap-1.5 font-semibold cursor-pointer">
+                                <input type="checkbox" id="input-add-stamp" class="w-4 h-4 rounded text-emerald-600">
+                                쿠폰 도장 +1 적립
+                            </label>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">고객 평가 / 메모</label>
+                            <input type="text" id="input-memo" placeholder="특이사항, 요청사항, 평가 등" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                            <div>
+                                <div class="text-slate-500 font-semibold">최종 결제 금액</div>
+                                <div id="display-final-price" class="text-base font-extrabold text-indigo-700">0원</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-slate-500 font-semibold">관리사 커미션</div>
+                                <div id="display-final-inc" class="text-sm font-extrabold text-emerald-700">0원</div>
+                            </div>
+                        </div>
+
+                        <button type="button" id="btn-submit-visit" onclick="submitVisit()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold shadow-sm active:scale-[0.99] transition">접수 / 배정 완료</button>
+                    </div>
+
+                    <!-- 우측: 최근 방문 기록 -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <h3 class="text-sm font-extrabold text-slate-800">최근 방문 기록 <span id="total-visit-badge" class="ml-1 text-xs font-bold text-indigo-600">0건</span></h3>
+                            <div class="flex gap-1.5 flex-wrap">
+                                <label class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer">
+                                    연락처 가져오기 (.vcf/.csv)
+                                    <input type="file" accept=".vcf,.csv" class="hidden" onchange="handleContactImport(event)">
+                                </label>
+                                <button type="button" onclick="exportAllContactsVCF()" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold">전체 연락처 내보내기</button>
+                            </div>
+                        </div>
+                        <div id="recent-visits-list" class="space-y-2 max-h-[680px] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 2: 전화번호부 ================= -->
+            <section id="tab-phonebook" class="hidden space-y-4">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h2 class="text-sm font-extrabold text-slate-800">고객 전화번호부 (<span id="phonebook-count">0</span>명)</h2>
+                        <div class="flex gap-1.5 flex-wrap">
+                            <label class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer">
+                                연락처 가져오기 (.vcf/.csv)
+                                <input type="file" accept=".vcf,.csv" class="hidden" onchange="handleContactImport(event)">
+                            </label>
+                            <button type="button" onclick="exportAllContactsVCF()" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold">전체 연락처 내보내기</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                        <input type="text" id="pb-phone" placeholder="전화번호 또는 별칭" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <input type="text" id="pb-name" placeholder="고객명" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <select id="pb-risk" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
+                            <option value="normal">일반</option>
+                            <option value="vip">VIP 단골</option>
+                            <option value="black">블랙/주의</option>
+                            <option value="police">단속주의</option>
+                        </select>
+                        <input type="text" id="pb-memo" placeholder="메모" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs">
+                    </div>
+                    <button type="button" onclick="savePhonebookCustomer()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">고객 저장</button>
+                    <input type="text" id="phonebook-search" oninput="renderPhonebookTab()" placeholder="이름, 번호, 메모 검색..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                    <div id="phonebook-list" class="space-y-2 max-h-[500px] overflow-y-auto pr-1"></div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 3: 쿠폰 / 회원 ================= -->
+            <section id="tab-coupon" class="hidden space-y-4">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                    <h2 class="text-sm font-extrabold text-slate-800">매장 쿠폰 회원 관리 (도장 10개 = 타이 60분 무료)</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input type="text" id="new-member-id" placeholder="전화번호 끝4자리 또는 별칭" class="px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                        <input type="text" id="new-member-memo" placeholder="회원 메모 (선택)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                        <button type="button" onclick="addCouponMember()" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">회원 등록</button>
+                    </div>
+                    <input type="text" id="member-search" oninput="renderCouponTab()" placeholder="끝4자리, 별칭, 메모 검색..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                    <div id="coupon-members-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- 일자별 기존 데이터 일괄 등록 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h3 class="text-sm font-extrabold text-slate-800">기존 일자별 방문 기록 일괄 등록</h3>
+                        <div class="flex gap-1.5 flex-wrap">
+                            <button type="button" onclick="downloadDailyTemplateCSV()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">일자별 양식 받기 (.csv)</button>
+                            <label class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold cursor-pointer">
+                                CSV 업로드
+                                <input type="file" accept=".csv,.txt" class="hidden" onchange="handleDailyCSVUpload(event)">
+                            </label>
+                        </div>
+                    </div>
+                    <textarea id="bulk-daily-textarea" rows="4" placeholder="날짜,시작시간,번호,고객명,경로,코스명,관리사명,금액,결제,메모&#10;2026-12-20,14:00,1234,김철수,로드,타이 60분,민지,40000,현금,단골" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
+                    <button type="button" onclick="importBulkDailyText()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">일괄 등록 실행</button>
+                </div>
+            </section>
+
+            <!-- ================= TAB 4: 정산 / 통계 ================= -->
+            <section id="tab-settlement" class="hidden space-y-4">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h2 class="text-sm font-extrabold text-slate-800">인센티브 정산 &amp; 순수익</h2>
+                        <div class="flex gap-2">
+                            <input type="month" id="settlement-month" onchange="renderSettlementTab()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs">
+                            <select id="settlement-period" onchange="renderSettlementTab()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
+                                <option value="all">해당 월 전체</option>
+                                <option value="1">1일 지급분 (전월 16~말일)</option>
+                                <option value="16">16일 지급분 (당월 1~15일)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100">
+                            <div class="text-[11px] font-bold text-indigo-600">총 매출</div>
+                            <div id="kpi-revenue" class="text-base font-extrabold text-indigo-900">0원</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                            <div class="text-[11px] font-bold text-emerald-600">정기 인센티브</div>
+                            <div id="kpi-reg-inc" class="text-base font-extrabold text-emerald-900">0원</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
+                            <div class="text-[11px] font-bold text-amber-600">즉시 지급 (커플/여성)</div>
+                            <div id="kpi-imm-inc" class="text-base font-extrabold text-amber-900">0원</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-800 text-white">
+                            <div class="text-[11px] font-bold text-slate-300">매장 순수익</div>
+                            <div id="kpi-profit" class="text-base font-extrabold">0원</div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-xs text-center">
+                            <thead class="bg-slate-100 text-slate-700 font-bold">
+                                <tr>
+                                    <th class="p-2.5">관리사</th>
+                                    <th class="p-2.5">배정 건수</th>
+                                    <th class="p-2.5">지명 건수</th>
+                                    <th class="p-2.5">정기 지급액</th>
+                                    <th class="p-2.5">즉시 지급액</th>
+                                </tr>
+                            </thead>
+                            <tbody id="settlement-staff-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
+                        </table>
+                    </div>
+                    <div id="staff-detail-box" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1"></div>
+                </div>
+
+                <!-- 월별 예약 경로 통계 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                    <h3 class="text-sm font-extrabold text-slate-800">월별 예약 경로 통계 (6종)</h3>
+                    <div id="source-stats-bars" class="space-y-2"></div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-xs text-center">
+                            <thead class="bg-slate-100 text-slate-700 font-bold">
+                                <tr>
+                                    <th class="p-2">경로</th>
+                                    <th class="p-2">건수</th>
+                                    <th class="p-2">비중</th>
+                                    <th class="p-2">매출</th>
+                                </tr>
+                            </thead>
+                            <tbody id="source-stats-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 매장 지출 내역 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                    <h3 class="text-sm font-extrabold text-slate-800">매장 지출 내역</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                        <input type="date" id="exp-date" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <input type="text" id="exp-title" placeholder="지출 항목 (월세/식대 등)" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <input type="number" id="exp-amount" placeholder="금액 (원)" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <button type="button" onclick="addExpense()" class="py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">지출 추가</button>
+                    </div>
+                    <div id="expense-list" class="space-y-1.5 text-xs"></div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 5: 관리사 / 휴무 ================= -->
+            <section id="tab-staff" class="hidden space-y-4">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h2 class="text-sm font-extrabold text-slate-800">관리사 대기 순번 &amp; 근무시간</h2>
+                        <button type="button" onclick="rotateQueue()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">1순위 → 맨뒤</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <input type="text" id="new-staff-name" placeholder="관리사 이름" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <input type="time" id="new-staff-start" value="11:00" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <input type="time" id="new-staff-end" value="23:00" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <button type="button" onclick="addStaff()" class="py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">관리사 추가</button>
+                    </div>
+                    <div id="staff-list" class="space-y-2"></div>
+                </div>
+
+                <!-- 유동 휴무 달력 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-slate-800">유동 휴무 달력</h3>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="changeCalMonth(-1)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">◀</button>
+                            <span id="cal-month-label" class="text-xs font-extrabold"></span>
+                            <button type="button" onclick="changeCalMonth(1)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">▶</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-500">
+                        <div class="text-rose-500">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="text-indigo-500">토</div>
+                    </div>
+                    <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
+                    <div id="dayoff-editor" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="text-xs font-bold text-slate-700"><span id="dayoff-editor-date"></span> 휴무 관리사 선택</div>
+                        <div id="dayoff-editor-buttons" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 6: 코스 / 알림 ================= -->
+            <section id="tab-settings" class="hidden space-y-4">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                    <h2 class="text-sm font-extrabold text-slate-800">마사지 코스 관리 (로드/앱/카드 요금 분리)</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+                        <input type="text" id="c-name" placeholder="코스명" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <input type="number" id="c-min" placeholder="분(60)" value="60" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <input type="number" id="c-road" placeholder="로드가" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <input type="number" id="c-app" placeholder="앱 기본가" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <input type="number" id="c-card-extra" placeholder="카드 추가금" value="5000" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <input type="number" id="c-inc" placeholder="기본 인센" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs">
+                    </div>
+                    <button type="button" onclick="addCourse()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">코스 추가</button>
+                    <div id="course-list" class="space-y-2"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                    <h2 class="text-sm font-extrabold text-slate-800">정기 일정 알림 (월세/급여일 등)</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input type="text" id="alarm-title" placeholder="알림 제목 (예: 숙소 월세)" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <input type="number" id="alarm-day" min="1" max="31" placeholder="매월 며칠 (1~31)" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs">
+                        <button type="button" onclick="addAlarm()" class="py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold">알림 등록</button>
+                    </div>
+                    <div id="alarm-list" class="space-y-2"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 토스트 메시지 -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl"></div>
+
+    <script>
+        const STORAGE_KEY = 'thai_shop_standalone_v3';
+        const PASSCODE = '1234';
+        const SOURCES = ['하이타이', '마통', '마맵', '힐리', '네이버', '로드'];
+
+        const defaultData = {
+            courses: [
+                { id: 'c1', name: '타이 60분', minutes: 60, roadPrice: 40000, appPrice: 45000, cardExtra: 5000, incentive: 15000 },
+                { id: 'c2', name: '타이 90분', minutes: 90, roadPrice: 60000, appPrice: 65000, cardExtra: 5000, incentive: 22000 },
+                { id: 'c3', name: '아로마 60분', minutes: 60, roadPrice: 50000, appPrice: 55000, cardExtra: 5000, incentive: 20000 }
+            ],
+            staff: [
+                { id: 's1', name: '민지', start: '11:00', end: '23:00' },
+                { id: 's2', name: '수진', start: '13:00', end: '01:00' },
+                { id: 's3', name: '나린', start: '14:00', end: '02:00' }
+            ],
+            daysOff: {},
+            customers: {
+                '01012345678': { phone: '01012345678', name: '김철수', risk: 'vip', memo: '압 세게 요청' },
+                '01099998888': { phone: '01099998888', name: '주의손님', risk: 'black', memo: '잦은 노쇼 주의' }
+            },
+            members: [
+                { id: '1234', memo: '단골 로드회원', stamps: [{ date: '2026-12-20', course: '타이 60분', staff: '민지' }] }
+            ],
+            visits: [],
+            expenses: [],
+            alarms: [
+                { id: 'a1', title: '숙소 월세 지급일', day: 25 },
+                { id: 'a2', title: '직원 인센티브 정산', day: 1 },
+                { id: 'a3', title: '직원 인센티브 정산', day: 16 }
+            ]
+        };
+
+        let appData = loadData();
+        let isDesignated = false;
+        let editingVisitId = null;
+        let calcExpr = '';
+        let calYear = new Date().getFullYear();
+        let calMonth = new Date().getMonth() + 1;
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(defaultData));
+                return Object.assign(JSON.parse(JSON.stringify(defaultData)), JSON.parse(raw));
+            } catch (e) {
+                return JSON.parse(JSON.stringify(defaultData));
+            }
+        }
+        function saveData() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+        }
+        function todayStr() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+        function normPhone(p) { return String(p || '').replace(/[^0-9]/g, ''); }
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            if (!t) return;
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+        }
+
+        // ================= 계산기 =================
+        function updateCalcDisplay(val) {
+            document.getElementById('calc-display').textContent = val || '0';
+        }
+        function calcAppend(ch) {
+            calcExpr += ch;
+            updateCalcDisplay(calcExpr);
+        }
+        function calcClear() {
+            calcExpr = '';
+            document.getElementById('calc-expression').textContent = '';
+            updateCalcDisplay('0');
+        }
+        function calcBackspace() {
+            calcExpr = calcExpr.slice(0, -1);
+            updateCalcDisplay(calcExpr || '0');
+        }
+        function calcEquals() {
+            if (calcExpr === PASSCODE) {
+                calcClear();
+                unlockApp();
+                return;
+            }
+            try {
+                const safe = calcExpr.replace(/[^0-9+\-*/.%()]/g, '');
+                const res = Function('"use strict";return (' + (safe || '0') + ')')();
+                document.getElementById('calc-expression').textContent = calcExpr + ' =';
+                calcExpr = String(res);
+                updateCalcDisplay(calcExpr);
+            } catch (e) {
+                updateCalcDisplay('오류');
+                calcExpr = '';
+            }
+        }
+        function unlockApp() {
+            document.getElementById('calculator-screen').style.display = 'none';
+            document.getElementById('app-screen').style.display = 'flex';
+            initApp();
+        }
+        function lockApp() {
+            document.getElementById('app-screen').style.display = 'none';
+            document.getElementById('calculator-screen').style.display = 'flex';
+        }
+
+        // ================= 초기화 & 탭 =================
+        function initApp() {
+            const td = todayStr();
+            const dEl = document.getElementById('input-date');
+            if (dEl && !dEl.value) dEl.value = td;
+            const eEl = document.getElementById('exp-date');
+            if (eEl && !eEl.value) eEl.value = td;
+            const mEl = document.getElementById('settlement-month');
+            if (mEl && !mEl.value) mEl.value = td.slice(0, 7);
+            const tl = document.getElementById('today-date-label');
+            if (tl) tl.textContent = td;
+            refreshAllViews();
+        }
+        function switchTab(tab) {
+            ['booking', 'phonebook', 'coupon', 'settlement', 'staff', 'settings'].forEach(t => {
+                const sec = document.getElementById('tab-' + t);
+                const btn = document.getElementById('nav-' + t);
+                if (sec) sec.classList.toggle('hidden', t !== tab);
+                if (btn) {
+                    btn.className = t === tab
+                        ? 'px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-indigo-600 text-white'
+                        : 'px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-slate-300 hover:bg-slate-700';
+                }
+            });
+            refreshAllViews();
+        }
+        function refreshAllViews() {
+            renderBookingDropdowns();
+            updateCalculatedAmounts();
+            renderTodayDashboard();
+            renderRecentVisits();
+            renderPhonebookTab();
+            renderCouponTab();
+            renderSettlementTab();
+            renderStaffTab();
+            renderCalendar();
+            renderSettingsTab();
+        }
+
+        // ================= 예약 / 방문 =================
+        function renderBookingDropdowns() {
+            const cSel = document.getElementById('input-course');
+            const sSel = document.getElementById('input-staff');
+            if (cSel) {
+                const prev = cSel.value;
+                cSel.innerHTML = appData.courses.map(c => `<option value="${c.id}">${c.name} (로드 ${c.roadPrice.toLocaleString()})</option>`).join('');
+                if (prev && appData.courses.some(c => c.id === prev)) cSel.value = prev;
+            }
+            if (sSel) {
+                const prev = sSel.value;
+                sSel.innerHTML = appData.staff.map((s, idx) => `<option value="${s.id}">${idx === 0 ? '[1순위] ' : ''}${s.name}</option>`).join('');
+                if (prev && appData.staff.some(s => s.id === prev)) sSel.value = prev;
+            }
+            const qText = document.getElementById('queue-recommend-text');
+            if (qText) qText.textContent = appData.staff[0] ? `1순위: ${appData.staff[0].name}` : '';
+        }
+        function setDesignated(flag) {
+            isDesignated = flag;
+            const bNo = document.getElementById('btn-desig-no');
+            const bYes = document.getElementById('btn-desig-yes');
+            if (bNo) bNo.className = !flag ? 'flex-1 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white' : 'flex-1 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600';
+            if (bYes) bYes.className = flag ? 'flex-1 py-2 rounded-xl text-xs font-bold bg-amber-500 text-white' : 'flex-1 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600';
+            updateCalculatedAmounts();
+        }
+        function handleCustomerTypeChange() {
+            const t = document.getElementById('input-customer-type')?.value || 'normal';
+            const wrap = document.getElementById('immediate-incentive-wrap');
+            if (wrap) wrap.classList.toggle('hidden', t === 'normal');
+            updateCalculatedAmounts();
+        }
+        function setStartNow() {
+            const d = new Date();
+            const el = document.getElementById('input-start-time');
+            if (el) el.value = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+            autoCalcEndTime();
+        }
+        function autoCalcEndTime() {
+            const start = document.getElementById('input-start-time')?.value;
+            const c = appData.courses.find(x => x.id === document.getElementById('input-course')?.value);
+            if (!start || !c) return;
+            const [h, m] = start.split(':').map(Number);
+            const total = h * 60 + m + (Number(c.minutes) || 60);
+            const eh = Math.floor(total / 60) % 24;
+            const em = total % 60;
+            const el = document.getElementById('input-end-time');
+            if (el) el.value = `${String(eh).padStart(2, '0')}:${String(em).padStart(2, '0')}`;
+        }
+        function updateCalculatedAmounts() {
+            const c = appData.courses.find(x => x.id === document.getElementById('input-course')?.value);
+            const pEl = document.getElementById('display-final-price');
+            const iEl = document.getElementById('display-final-inc');
+            if (!c || !pEl || !iEl) return;
+            const src = document.getElementById('input-source')?.value || '로드';
+            const pay = document.getElementById('input-payment')?.value || 'cash';
+            const type = document.getElementById('input-customer-type')?.value || 'normal';
+            const discount = Number(document.getElementById('input-discount')?.value) || 0;
+            const immInc = Number(document.getElementById('input-immediate-inc')?.value) || 0;
+
+            let basePrice = src === '로드' ? Number(c.roadPrice || 0) : Number(c.appPrice || 0) - discount;
+            if (type === 'couple') basePrice *= 2;
+            if (pay === 'card') basePrice += Number(c.cardExtra || 0);
+            basePrice = Math.max(0, basePrice);
+
+            const inc = Number(c.incentive || 0) + (isDesignated ? 3000 : 0);
+            iEl.textContent = type !== 'normal' ? `${immInc.toLocaleString()}원 (즉시지급)` : `${inc.toLocaleString()}원`;
+            pEl.textContent = `${basePrice.toLocaleString()}원`;
+        }
+        function checkCustomerPhone() {
+            const raw = document.getElementById('input-phone')?.value.trim() || '';
+            const norm = normPhone(raw);
+            const box = document.getElementById('customer-alert-box');
+            if (!box) return;
+            if (!raw) { box.classList.add('hidden'); return; }
+
+            const cust = Object.values(appData.customers).find(c => (norm && normPhone(c.phone) === norm) || (c.phone && c.phone.endsWith(raw)) || (c.name && c.name === raw));
+            const mem = appData.members.find(m => m.id === raw || (norm && norm.endsWith(m.id)));
+            const pastVisits = appData.visits.filter(v => (norm && normPhone(v.phone) === norm) || (raw && v.phone === raw));
+
+            box.classList.remove('hidden');
+            if (cust && (cust.risk === 'police' || cust.risk === 'black')) {
+                box.className = 'p-3 rounded-xl border text-xs space-y-1 bg-rose-50 border-rose-300 text-rose-800';
+                box.innerHTML = `<div class="font-extrabold">${cust.risk === 'police' ? '⚠ 경찰/출입국 단속 주의!' : '⚠ 블랙컨슈머/주의 고객!'}</div><div>${cust.name || ''} / 메모: ${cust.memo || '없음'} (방문 ${pastVisits.length}회)</div>`;
+            } else if (cust) {
+                box.className = 'p-3 rounded-xl border text-xs space-y-1 bg-indigo-50 border-indigo-200 text-indigo-800';
+                box.innerHTML = `<div class="font-bold">기존 고객: ${cust.name || cust.phone} (방문 ${pastVisits.length}회)${mem ? ` · 쿠폰 ${mem.stamps.length}/10개` : ''}</div><div>${cust.memo || ''}</div>`;
+                const nEl = document.getElementById('input-name');
+                if (nEl && !nEl.value) nEl.value = cust.name || '';
+                const rEl = document.getElementById('input-risk');
+                if (rEl) rEl.value = cust.risk || 'normal';
+            } else {
+                box.className = 'p-3 rounded-xl border text-xs bg-emerald-50 border-emerald-200 text-emerald-800 font-semibold';
+                box.innerHTML = `신규 고객${mem ? ` · 쿠폰 ${mem.stamps.length}/10개` : ''}`;
+            }
+        }
+        function searchCustomerByName() {
+            const nameInput = document.getElementById('input-name');
+            const listEl = document.getElementById('name-autocomplete-list');
+            if (!nameInput || !listEl) return;
+            const q = nameInput.value.trim().toLowerCase();
+            if (!q) { listEl.classList.add('hidden'); return; }
+            const matched = Object.values(appData.customers).filter(c => c && (c.name || '').toLowerCase().includes(q));
+            if (matched.length === 1 && (matched[0].name || '').toLowerCase() === q) {
+                document.getElementById('input-phone').value = matched[0].phone || '';
+                checkCustomerPhone();
+                listEl.classList.add('hidden');
+                return;
+            }
+            if (!matched.length) { listEl.classList.add('hidden'); return; }
+            listEl.innerHTML = matched.slice(0, 8).map(c => {
+                const sp = String(c.phone || '').replace(/'/g, "\\'");
+                const sn = String(c.name || '').replace(/'/g, "\\'");
+                return `<button type="button" onmousedown="selectAutocomplete('${sp}','${sn}')" class="w-full text-left px-3 py-2 text-xs hover:bg-indigo-50 border-b border-slate-100 flex justify-between"><span class="font-bold">${c.name}</span><span class="text-slate-500">${c.phone}</span></button>`;
+            }).join('');
+            listEl.classList.remove('hidden');
+        }
+        function selectAutocomplete(phone, name) {
+            document.getElementById('input-phone').value = phone;
+            document.getElementById('input-name').value = name;
+            document.getElementById('name-autocomplete-list').classList.add('hidden');
+            checkCustomerPhone();
+        }
+        function clearBookingForm() {
+            editingVisitId = null;
+            document.getElementById('booking-form-title').textContent = '예약 / 방문 접수';
+            document.getElementById('btn-submit-visit').textContent = '접수 / 배정 완료';
+            document.getElementById('input-phone').value = '';
+            document.getElementById('input-name').value = '';
+            document.getElementById('input-room').value = '';
+            document.getElementById('input-memo').value = '';
+            document.getElementById('input-discount').value = '0';
+            document.getElementById('input-immediate-inc').value = '0';
+            document.getElementById('input-parking').checked = false;
+            document.getElementById('input-add-stamp').checked = false;
+            document.getElementById('input-risk').value = 'normal';
+            document.getElementById('customer-alert-box').classList.add('hidden');
+            document.getElementById('name-autocomplete-list').classList.add('hidden');
+            setDesignated(false);
+        }
+        function submitVisit() {
+            const c = appData.courses.find(x => x.id === document.getElementById('input-course').value);
+            const s = appData.staff.find(x => x.id === document.getElementById('input-staff').value);
+            if (!c || !s) return showToast('코스와 관리사를 선택해 주세요.');
+
+            const phoneRaw = document.getElementById('input-phone').value.trim();
+            const name = document.getElementById('input-name').value.trim() || '비회원';
+            const date = document.getElementById('input-date').value || todayStr();
+            const room = document.getElementById('input-room').value || '';
+            const src = document.getElementById('input-source').value;
+            const pay = document.getElementById('input-payment').value;
+            const type = document.getElementById('input-customer-type').value;
+            const discount = Number(document.getElementById('input-discount').value) || 0;
+            const immInc = Number(document.getElementById('input-immediate-inc').value) || 0;
+            const risk = document.getElementById('input-risk').value;
+            const memo = document.getElementById('input-memo').value.trim();
+
+            let price = src === '로드' ? Number(c.roadPrice || 0) : Number(c.appPrice || 0) - discount;
+            if (type === 'couple') price *= 2;
+            if (pay === 'card') price += Number(c.cardExtra || 0);
+            price = Math.max(0, price);
+
+            const regInc = type === 'normal' ? (Number(c.incentive || 0) + (isDesignated ? 3000 : 0)) : 0;
+            const immPaid = type !== 'normal' ? immInc : 0;
+
+            const record = {
+                id: editingVisitId || 'v_' + Date.now(),
+                date,
+                room,
+                startTime: document.getElementById('input-start-time').value,
+                endTime: document.getElementById('input-end-time').value,
+                phone: phoneRaw,
+                name,
+                source: src,
+                courseId: c.id,
+                courseName: c.name,
+                staffId: s.id,
+                staffName: s.name,
+                designated: isDesignated,
+                customerType: type,
+                payment: pay,
+                discount,
+                price,
+                regIncentive: regInc,
+                immIncentive: immPaid,
+                parking: document.getElementById('input-parking').checked,
+                risk,
+                memo
+            };
+
+            if (editingVisitId) {
+                const idx = appData.visits.findIndex(v => v.id === editingVisitId);
+                if (idx !== -1) appData.visits[idx] = record;
+                showToast('방문 기록이 수정되었습니다.');
+            } else {
+                appData.visits.unshift(record);
+                showToast('접수 및 배정이 완료되었습니다.');
+            }
+
+            if (phoneRaw) {
+                const key = normPhone(phoneRaw) || phoneRaw;
+                appData.customers[key] = { phone: phoneRaw, name, risk, memo };
+            }
+            if (document.getElementById('input-add-stamp').checked && phoneRaw) {
+                const mId = normPhone(phoneRaw).slice(-4) || phoneRaw;
+                let mem = appData.members.find(m => m.id === mId);
+                if (!mem) { mem = { id: mId, memo: name, stamps: [] }; appData.members.unshift(mem); }
+                mem.stamps.push({ date, course: c.name, staff: s.name });
+            }
+
+            saveData();
+            clearBookingForm();
+            refreshAllViews();
+        }
+        function editVisit(id) {
+            const v = appData.visits.find(x => x.id === id);
+            if (!v) return;
+            editingVisitId = id;
+            document.getElementById('booking-form-title').textContent = '방문 기록 수정 중';
+            document.getElementById('btn-submit-visit').textContent = '수정 내용 저장';
+            document.getElementById('input-phone').value = v.phone || '';
+            document.getElementById('input-name').value = v.name || '';
+            document.getElementById('input-date').value = v.date || todayStr();
+            document.getElementById('input-room').value = v.room || '';
+            document.getElementById('input-source').value = v.source || '로드';
+            document.getElementById('input-course').value = v.courseId;
+            document.getElementById('input-staff').value = v.staffId;
+            document.getElementById('input-start-time').value = v.startTime || '';
+            document.getElementById('input-end-time').value = v.endTime || '';
+            document.getElementById('input-customer-type').value = v.customerType || 'normal';
+            document.getElementById('input-payment').value = v.payment || 'cash';
+            document.getElementById('input-discount').value = v.discount || 0;
+            document.getElementById('input-immediate-inc').value = v.immIncentive || 0;
+            document.getElementById('input-parking').checked = !!v.parking;
+            document.getElementById('input-risk').value = v.risk || 'normal';
+            document.getElementById('input-memo').value = v.memo || '';
+            handleCustomerTypeChange();
+            setDesignated(!!v.designated);
+            document.getElementById('booking-form-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function deleteVisit(id) {
+            appData.visits = appData.visits.filter(v => v.id !== id);
+            saveData();
+            refreshAllViews();
+            showToast('방문 기록이 삭제되었습니다.');
+        }
+        function renderTodayDashboard() {
+            const td = todayStr();
+            const list = appData.visits.filter(v => v.date === td).sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
+            const cEl = document.getElementById('today-count');
+            const rEl = document.getElementById('today-revenue');
+            const pEl = document.getElementById('today-parking');
+            const tl = document.getElementById('today-timeline');
+            if (cEl) cEl.textContent = list.length;
+            if (rEl) rEl.textContent = list.reduce((s, v) => s + Number(v.price || 0), 0).toLocaleString();
+            if (pEl) pEl.textContent = list.filter(v => v.parking).length;
+            if (!tl) return;
+            if (!list.length) {
+                tl.innerHTML = '<tr><td colspan="9" class="border border-slate-200 py-6 text-slate-400">오늘 등록된 예약이 없습니다.</td></tr>';
+                return;
+            }
+            tl.innerHTML = list.map(v => {
+                const isImm = v.customerType !== 'normal';
+                const commText = isImm
+                    ? `${Number(v.immIncentive || 0).toLocaleString()}(즉시)`
+                    : Number(v.regIncentive || 0).toLocaleString();
+                const custInfo = [
+                    v.name || '비회원',
+                    v.phone ? `(${v.phone})` : '',
+                    v.parking ? '[주차]' : '',
+                    v.risk === 'police' ? '[단속주의]' : v.risk === 'black' ? '[주의]' : '',
+                    v.memo ? `- ${v.memo}` : ''
+                ].filter(Boolean).join(' ');
+                return `
+                    <tr onclick="editVisit('${v.id}')" class="hover:bg-indigo-50/60 cursor-pointer transition">
+                        <td class="border border-slate-300 py-2 px-1.5 font-extrabold text-indigo-700">${v.room ? v.room + '실' : '-'}</td>
+                        <td class="border border-slate-300 py-2 px-1.5 font-semibold">${v.source || '-'}</td>
+                        <td class="border border-slate-300 py-2 px-1.5 ${v.payment === 'card' ? 'text-amber-700 font-bold' : 'text-emerald-700 font-bold'}">${v.payment === 'card' ? '카드' : '현금'}</td>
+                        <td class="border border-slate-300 py-2 px-2">${v.courseName || '-'}</td>
+                        <td class="border border-slate-300 py-2 px-2 font-bold text-right">${Number(v.price || 0).toLocaleString()}</td>
+                        <td class="border border-slate-300 py-2 px-2 whitespace-nowrap">${v.startTime || '--:--'} ~ ${v.endTime || '--:--'}</td>
+                        <td class="border border-slate-300 py-2 px-2 font-semibold">${v.staffName || '-'}${v.designated ? '<span class="text-[10px] text-amber-600">(지)</span>' : ''}</td>
+                        <td class="border border-slate-300 py-2 px-2 text-right font-semibold ${isImm ? 'text-amber-700' : 'text-emerald-700'}">${commText}</td>
+                        <td class="border border-slate-300 py-2 px-2 text-left text-[11px]">${custInfo}</td>
+                    </tr>`;
+            }).join('');
+        }
+        function renderRecentVisits() {
+            const badge = document.getElementById('total-visit-badge');
+            if (badge) badge.textContent = `${appData.visits.length}건`;
+            const el = document.getElementById('recent-visits-list');
+            if (!el) return;
+            el.innerHTML = appData.visits.length ? appData.visits.map(v => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            ${v.room ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-white font-extrabold">${v.room}실</span>` : ''}
+                            <span class="text-xs font-extrabold text-slate-800">${v.date} ${v.startTime || ''}~${v.endTime || ''}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold">${v.source}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full ${v.payment === 'card' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'} font-bold">${v.payment === 'card' ? '카드' : '현금'}</span>
+                            ${v.parking ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 font-bold">주차</span>' : ''}
+                            ${v.risk === 'police' ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-600 text-white font-bold">단속주의</span>' : v.risk === 'black' ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">주의</span>' : ''}
+                        </div>
+                        <div class="flex gap-1">
+                            <button type="button" onclick="editVisit('${v.id}')" class="px-2 py-1 rounded bg-white border border-slate-300 text-[11px] font-semibold">수정</button>
+                            <button type="button" onclick="deleteVisit('${v.id}')" class="px-2 py-1 rounded bg-rose-50 border border-rose-200 text-rose-600 text-[11px] font-semibold">삭제</button>
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-700 flex justify-between flex-wrap gap-1">
+                        <span><strong>${v.name}</strong> ${v.phone ? `(${v.phone})` : ''} · ${v.courseName} · 관리사: <strong>${v.staffName}</strong>${v.designated ? '(지명)' : ''}</span>
+                        <span class="font-extrabold text-indigo-700">${Number(v.price || 0).toLocaleString()}원</span>
+                    </div>
+                    ${v.memo ? `<div class="text-[11px] text-slate-500">메모: ${v.memo}</div>` : ''}
+                </div>`).join('') : '<div class="text-center py-8 text-xs text-slate-400">등록된 방문 기록이 없습니다.</div>';
+        }
+
+        // ================= 전화번호부 =================
+        function savePhonebookCustomer() {
+            const phone = document.getElementById('pb-phone').value.trim();
+            if (!phone) return showToast('전화번호 또는 별칭을 입력해 주세요.');
+            const key = normPhone(phone) || phone;
+            appData.customers[key] = {
+                phone,
+                name: document.getElementById('pb-name').value.trim() || phone,
+                risk: document.getElementById('pb-risk').value,
+                memo: document.getElementById('pb-memo').value.trim()
+            };
+            saveData();
+            document.getElementById('pb-phone').value = '';
+            document.getElementById('pb-name').value = '';
+            document.getElementById('pb-memo').value = '';
+            renderPhonebookTab();
+            showToast('전화번호부에 저장되었습니다.');
+        }
+        function renderPhonebookTab() {
+            const q = (document.getElementById('phonebook-search')?.value || '').trim().toLowerCase();
+            const list = Object.entries(appData.customers).filter(([k, c]) => !q || (c.name || '').toLowerCase().includes(q) || (c.phone || '').includes(q) || (c.memo || '').toLowerCase().includes(q));
+            const countEl = document.getElementById('phonebook-count');
+            if (countEl) countEl.textContent = Object.keys(appData.customers).length;
+            const el = document.getElementById('phonebook-list');
+            if (!el) return;
+            el.innerHTML = list.map(([k, c]) => `
+                <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2 flex-wrap">
+                    <div class="text-xs">
+                        <span class="font-extrabold text-slate-800">${c.name || c.phone}</span>
+                        <span class="text-slate-500 ml-1">${c.phone}</span>
+                        ${c.risk === 'police' ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">단속주의</span>' : c.risk === 'black' ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">주의</span>' : c.risk === 'vip' ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold">VIP</span>' : ''}
+                        ${c.memo ? `<div class="text-[11px] text-slate-500 mt-0.5">${c.memo}</div>` : ''}
+                    </div>
+                    <div class="flex gap-1">
+                        <button type="button" onclick="sendToBooking('${k}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">예약으로</button>
+                        <button type="button" onclick="deletePhonebookCustomer('${k}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold">삭제</button>
+                    </div>
+                </div>`).join('') || '<div class="text-xs text-slate-400 text-center py-6">등록된 고객이 없습니다.</div>';
+        }
+        function sendToBooking(key) {
+            const c = appData.customers[key];
+            if (!c) return;
+            switchTab('booking');
+            document.getElementById('input-phone').value = c.phone || '';
+            document.getElementById('input-name').value = c.name || '';
+            checkCustomerPhone();
+        }
+        function deletePhonebookCustomer(key) {
+            delete appData.customers[key];
+            saveData();
+            renderPhonebookTab();
+        }
+
+        // ================= 쿠폰 / 회원 =================
+        function addCouponMember() {
+            const id = document.getElementById('new-member-id').value.trim();
+            if (!id) return showToast('끝4자리 또는 별칭을 입력하세요.');
+            if (appData.members.some(m => m.id === id)) return showToast('이미 등록된 회원입니다.');
+            appData.members.unshift({ id, memo: document.getElementById('new-member-memo').value.trim(), stamps: [] });
+            document.getElementById('new-member-id').value = '';
+            document.getElementById('new-member-memo').value = '';
+            saveData();
+            renderCouponTab();
+        }
+        function addStamp(id) {
+            const m = appData.members.find(x => x.id === id);
+            if (!m) return;
+            m.stamps.push({ date: todayStr(), course: '타이 60분', staff: appData.staff[0]?.name || '' });
+            saveData();
+            renderCouponTab();
+        }
+        function redeemFreeCoupon(id) {
+            const m = appData.members.find(x => x.id === id);
+            if (!m || m.stamps.length < 10) return;
+            m.stamps.splice(0, 10);
+            saveData();
+            renderCouponTab();
+            showToast('타이 60분 무료 사용 처리 (도장 10개 차감)');
+        }
+        function renderCouponTab() {
+            const el = document.getElementById('coupon-members-list');
+            if (!el) return;
+            const q = (document.getElementById('member-search')?.value || '').trim().toLowerCase();
+            const list = appData.members.filter(m => !q || m.id.toLowerCase().includes(q) || (m.memo || '').toLowerCase().includes(q));
+            el.innerHTML = list.map(m => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="font-extrabold text-sm text-slate-800">${m.id}</span>
+                            <span class="text-xs text-slate-500 ml-1">${m.memo || ''}</span>
+                        </div>
+                        <span class="text-xs font-extrabold text-emerald-700">${m.stamps.length} / 10개</span>
+                    </div>
+                    <div class="grid grid-cols-10 gap-1">
+                        ${Array.from({ length: 10 }).map((_, i) => `<div class="h-6 rounded flex items-center justify-center text-[10px] font-bold ${i < m.stamps.length ? 'bg-emerald-500 text-white' : 'bg-white border border-slate-300 text-slate-300'}">${i + 1}</div>`).join('')}
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button type="button" onclick="addStamp('${m.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">+ 도장 1개</button>
+                        ${m.stamps.length >= 10 ? `<button type="button" onclick="redeemFreeCoupon('${m.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-[11px] font-bold">타이 60분 무료 사용</button>` : ''}
+                    </div>
+                </div>`).join('') || '<div class="text-xs text-slate-400">등록된 회원이 없습니다.</div>';
+        }
+        function downloadDailyTemplateCSV() {
+            const csv = '날짜,시작시간,번호,고객명,경로,코스명,관리사명,금액,결제,메모\n2026-12-20,14:00,1234,김철수,로드,타이 60분,민지,40000,현금,단골';
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'daily_visits_template.csv';
+            a.click();
+        }
+        function handleDailyCSVUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const r = new FileReader();
+            r.onload = () => {
+                document.getElementById('bulk-daily-textarea').value = r.result;
+                importBulkDailyText();
+            };
+            r.readAsText(file, 'utf-8');
+        }
+        function importBulkDailyText() {
+            const lines = document.getElementById('bulk-daily-textarea').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            let count = 0;
+            lines.forEach(line => {
+                if (line.startsWith('날짜')) return;
+                const [date, startTime, phone, name, source, courseName, staffName, price, payment, memo] = line.split(',').map(s => (s || '').trim());
+                if (!date) return;
+                appData.visits.push({
+                    id: 'v_' + Date.now() + '_' + count,
+                    date, room: '', startTime: startTime || '', endTime: '', phone: phone || '', name: name || '비회원',
+                    source: SOURCES.includes(source) ? source : '로드',
+                    courseId: '', courseName: courseName || '타이 60분',
+                    staffId: '', staffName: staffName || '',
+                    designated: false, customerType: 'normal',
+                    payment: payment === '카드' ? 'card' : 'cash',
+                    discount: 0, price: Number(price) || 0, regIncentive: 0, immIncentive: 0,
+                    parking: false, risk: 'normal', memo: memo || ''
+                });
+                count++;
+            });
+            saveData();
+            refreshAllViews();
+            showToast(`${count}건의 방문 기록이 일괄 등록되었습니다.`);
+        }
+
+        // ================= 정산 / 통계 =================
+        function renderSettlementTab() {
+            const ym = document.getElementById('settlement-month')?.value || todayStr().slice(0, 7);
+            const period = document.getElementById('settlement-period')?.value || 'all';
+            const [y, m] = ym.split('-').map(Number);
+
+            const filtered = appData.visits.filter(v => {
+                if (!v.date) return false;
+                if (period === 'all') return v.date.startsWith(ym);
+                if (period === '16') return v.date.startsWith(ym) && Number(v.date.slice(8, 10)) <= 15;
+                const prev = new Date(y, m - 2, 1);
+                const pym = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}`;
+                return v.date.startsWith(pym) && Number(v.date.slice(8, 10)) >= 16;
+            });
+
+            const rev = filtered.reduce((s, v) => s + Number(v.price || 0), 0);
+            const regInc = filtered.reduce((s, v) => s + Number(v.regIncentive || 0), 0);
+            const immInc = filtered.reduce((s, v) => s + Number(v.immIncentive || 0), 0);
+            const expTotal = appData.expenses.filter(e => e.date && e.date.startsWith(ym)).reduce((s, e) => s + Number(e.amount || 0), 0);
+
+            const kr = document.getElementById('kpi-revenue');
+            if (kr) kr.textContent = rev.toLocaleString() + '원';
+            const kri = document.getElementById('kpi-reg-inc');
+            if (kri) kri.textContent = regInc.toLocaleString() + '원';
+            const kii = document.getElementById('kpi-imm-inc');
+            if (kii) kii.textContent = immInc.toLocaleString() + '원';
+            const kp = document.getElementById('kpi-profit');
+            if (kp) kp.textContent = (rev - regInc - immInc - expTotal).toLocaleString() + '원';
+
+            const byStaff = {};
+            filtered.forEach(v => {
+                const sn = v.staffName || '미지정';
+                if (!byStaff[sn]) byStaff[sn] = { count: 0, desig: 0, reg: 0, imm: 0, items: [] };
+                byStaff[sn].count++;
+                if (v.designated) byStaff[sn].desig++;
+                byStaff[sn].reg += Number(v.regIncentive || 0);
+                byStaff[sn].imm += Number(v.immIncentive || 0);
+                byStaff[sn].items.push(v);
+            });
+            const tbody = document.getElementById('settlement-staff-tbody');
+            if (tbody) {
+                tbody.innerHTML = Object.entries(byStaff).map(([sn, d]) => `
+                    <tr onclick="showStaffDetail('${sn}')" class="hover:bg-indigo-50 cursor-pointer">
+                        <td class="p-2.5 font-bold">${sn}</td>
+                        <td class="p-2.5">${d.count}건</td>
+                        <td class="p-2.5">${d.desig}건</td>
+                        <td class="p-2.5 font-bold text-emerald-700">${d.reg.toLocaleString()}원</td>
+                        <td class="p-2.5 text-amber-700">${d.imm.toLocaleString()}원</td>
+                    </tr>`).join('') || '<tr><td colspan="5" class="p-4 text-center text-slate-400">해당 기간 내역이 없습니다.</td></tr>';
+            }
+            window.__lastStaffSettlement = byStaff;
+
+            // 월별 예약 경로 통계
+            const monthVisits = appData.visits.filter(v => v.date && v.date.startsWith(ym));
+            const totalC = monthVisits.length || 1;
+            const srcMap = {};
+            SOURCES.forEach(s => srcMap[s] = { count: 0, rev: 0 });
+            monthVisits.forEach(v => {
+                const s = SOURCES.includes(v.source) ? v.source : '로드';
+                srcMap[s].count++;
+                srcMap[s].rev += Number(v.price || 0);
+            });
+            const barsEl = document.getElementById('source-stats-bars');
+            if (barsEl) {
+                barsEl.innerHTML = SOURCES.map(s => {
+                    const pct = monthVisits.length ? Math.round((srcMap[s].count / totalC) * 100) : 0;
+                    return `<div class="text-xs"><div class="flex justify-between mb-0.5"><span class="font-bold">${s}</span><span>${srcMap[s].count}건 (${pct}%)</span></div><div class="h-2.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-indigo-500 rounded-full" style="width:${pct}%"></div></div></div>`;
+                }).join('');
+            }
+            const sTbody = document.getElementById('source-stats-tbody');
+            if (sTbody) {
+                sTbody.innerHTML = SOURCES.map(s => {
+                    const pct = monthVisits.length ? Math.round((srcMap[s].count / totalC) * 100) : 0;
+                    return `<tr><td class="p-2 font-bold">${s}</td><td class="p-2">${srcMap[s].count}건</td><td class="p-2">${pct}%</td><td class="p-2 font-semibold">${srcMap[s].rev.toLocaleString()}원</td></tr>`;
+                }).join('');
+            }
+
+            const expEl = document.getElementById('expense-list');
+            if (expEl) {
+                expEl.innerHTML = appData.expenses.map(e => `
+                    <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200">
+                        <span>${e.date} · <strong>${e.title}</strong></span>
+                        <span class="flex items-center gap-2 font-bold text-rose-600">${Number(e.amount).toLocaleString()}원 <button type="button" onclick="deleteExpense('${e.id}')" class="text-slate-400 hover:text-rose-600">✕</button></span>
+                    </div>`).join('') || '<div class="text-slate-400 text-xs">등록된 지출이 없습니다.</div>';
+            }
+        }
+        function showStaffDetail(sn) {
+            const box = document.getElementById('staff-detail-box');
+            const d = window.__lastStaffSettlement?.[sn];
+            if (!box || !d) return;
+            box.classList.remove('hidden');
+            box.innerHTML = `<div class="font-extrabold text-slate-800 mb-1">${sn} 상세 내역</div>` +
+                d.items.map(v => `<div>${v.date} · ${v.courseName} · 정기 ${Number(v.regIncentive).toLocaleString()}원 / 즉시 ${Number(v.immIncentive).toLocaleString()}원</div>`).join('');
+        }
+        function addExpense() {
+            const title = document.getElementById('exp-title').value.trim();
+            const amount = Number(document.getElementById('exp-amount').value);
+            if (!title || !amount) return showToast('항목과 금액을 입력하세요.');
+            appData.expenses.unshift({ id: 'e_' + Date.now(), date: document.getElementById('exp-date').value || todayStr(), title, amount });
+            document.getElementById('exp-title').value = '';
+            document.getElementById('exp-amount').value = '';
+            saveData();
+            renderSettlementTab();
+        }
+        function deleteExpense(id) {
+            appData.expenses = appData.expenses.filter(e => e.id !== id);
+            saveData();
+            renderSettlementTab();
+        }
+
+        // ================= 관리사 / 휴무 달력 =================
+        function rotateQueue() {
+            if (appData.staff.length > 1) {
+                appData.staff.push(appData.staff.shift());
+                saveData();
+                refreshAllViews();
+                showToast('순번이 이동되었습니다.');
+            }
+        }
+        function addStaff() {
+            const name = document.getElementById('new-staff-name').value.trim();
+            if (!name) return;
+            appData.staff.push({ id: 's_' + Date.now(), name, start: document.getElementById('new-staff-start').value, end: document.getElementById('new-staff-end').value });
+            document.getElementById('new-staff-name').value = '';
+            saveData();
+            refreshAllViews();
+        }
+        function deleteStaff(id) {
+            appData.staff = appData.staff.filter(s => s.id !== id);
+            saveData();
+            refreshAllViews();
+        }
+        function renderStaffTab() {
+            const el = document.getElementById('staff-list');
+            if (!el) return;
+            el.innerHTML = appData.staff.map((s, i) => `
+                <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                    <span><strong class="text-indigo-700 mr-1">${i + 1}순위</strong> <strong>${s.name}</strong> (${s.start} ~ ${s.end})</span>
+                    <button type="button" onclick="deleteStaff('${s.id}')" class="px-2 py-1 rounded bg-rose-50 text-rose-600 font-bold">삭제</button>
+                </div>`).join('');
+        }
+        function changeCalMonth(delta) {
+            calMonth += delta;
+            if (calMonth < 1) { calMonth = 12; calYear--; }
+            if (calMonth > 12) { calMonth = 1; calYear++; }
+            renderCalendar();
+        }
+        function renderCalendar() {
+            const label = document.getElementById('cal-month-label');
+            const grid = document.getElementById('calendar-grid');
+            if (!label || !grid) return;
+            label.textContent = `${calYear}년 ${calMonth}월`;
+            const firstDay = new Date(calYear, calMonth - 1, 1).getDay();
+            const lastDate = new Date(calYear, calMonth, 0).getDate();
+            let html = '';
+            for (let i = 0; i < firstDay; i++) html += '<div></div>';
+            for (let d = 1; d <= lastDate; d++) {
+                const ds = `${calYear}-${String(calMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const offs = appData.daysOff[ds] || [];
+                html += `<button type="button" onclick="openDayoffEditor('${ds}')" class="min-h-[54px] p-1 rounded-xl border text-left align-top ${offs.length >= 2 ? 'bg-rose-50 border-rose-300' : 'bg-slate-50 border-slate-200'} hover:bg-indigo-50">
+                    <div class="text-[11px] font-bold">${d}</div>
+                    <div class="text-[10px] text-rose-600 leading-tight truncate">${offs.join(', ')}</div>
+                </button>`;
+            }
+            grid.innerHTML = html;
+        }
+        function openDayoffEditor(ds) {
+            document.getElementById('dayoff-editor').classList.remove('hidden');
+            document.getElementById('dayoff-editor-date').textContent = ds;
+            const offs = appData.daysOff[ds] || [];
+            document.getElementById('dayoff-editor-buttons').innerHTML = appData.staff.map(s => {
+                const on = offs.includes(s.name);
+                return `<button type="button" onclick="toggleDayoff('${ds}','${s.name}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${on ? 'bg-rose-600 text-white' : 'bg-white border border-slate-300 text-slate-700'}">${s.name}${on ? ' (휴무)' : ''}</button>`;
+            }).join('');
+        }
+        function toggleDayoff(ds, name) {
+            if (!appData.daysOff[ds]) appData.daysOff[ds] = [];
+            const idx = appData.daysOff[ds].indexOf(name);
+            if (idx === -1) appData.daysOff[ds].push(name);
+            else appData.daysOff[ds].splice(idx, 1);
+            saveData();
+            renderCalendar();
+            openDayoffEditor(ds);
+        }
+
+        // ================= 코스 / 알림 =================
+        function addCourse() {
+            const name = document.getElementById('c-name').value.trim();
+            if (!name) return;
+            appData.courses.push({
+                id: 'c_' + Date.now(), name,
+                minutes: Number(document.getElementById('c-min').value) || 60,
+                roadPrice: Number(document.getElementById('c-road').value) || 0,
+                appPrice: Number(document.getElementById('c-app').value) || 0,
+                cardExtra: Number(document.getElementById('c-card-extra').value) || 0,
+                incentive: Number(document.getElementById('c-inc').value) || 0
+            });
+            document.getElementById('c-name').value = '';
+            saveData();
+            refreshAllViews();
+        }
+        function deleteCourse(id) {
+            appData.courses = appData.courses.filter(c => c.id !== id);
+            saveData();
+            refreshAllViews();
+        }
+        function addAlarm() {
+            const title = document.getElementById('alarm-title').value.trim();
+            const day = Number(document.getElementById('alarm-day').value);
+            if (!title || !day) return;
+            appData.alarms.push({ id: 'a_' + Date.now(), title, day });
+            document.getElementById('alarm-title').value = '';
+            document.getElementById('alarm-day').value = '';
+            saveData();
+            renderSettingsTab();
+        }
+        function deleteAlarm(id) {
+            appData.alarms = appData.alarms.filter(a => a.id !== id);
+            saveData();
+            renderSettingsTab();
+        }
+        function renderSettingsTab() {
+            const cl = document.getElementById('course-list');
+            if (cl) {
+                cl.innerHTML = appData.courses.map(c => `
+                    <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs flex-wrap gap-2">
+                        <span><strong>${c.name}</strong> (${c.minutes}분) · 로드 ${c.roadPrice.toLocaleString()} / 앱 ${c.appPrice.toLocaleString()} / 카드+${c.cardExtra.toLocaleString()} / 인센 ${c.incentive.toLocaleString()}</span>
+                        <button type="button" onclick="deleteCourse('${c.id}')" class="px-2 py-1 rounded bg-rose-50 text-rose-600 font-bold">삭제</button>
+                    </div>`).join('');
+            }
+            const al = document.getElementById('alarm-list');
+            if (al) {
+                const todayDay = new Date().getDate();
+                al.innerHTML = appData.alarms.map(a => {
+                    const diff = a.day - todayDay;
+                    const dday = diff === 0 ? 'D-Day!' : diff > 0 ? `D-${diff}` : `다음달 ${a.day}일`;
+                    return `<div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                        <span><strong>${a.title}</strong> (매월 ${a.day}일) <span class="ml-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">${dday}</span></span>
+                        <button type="button" onclick="deleteAlarm('${a.id}')" class="px-2 py-1 rounded bg-rose-50 text-rose-600 font-bold">삭제</button>
+                    </div>`;
+                }).join('');
+            }
+        }
+
+        // ================= 백업 / 갤럭시 VCF 연락처 연동 =================
+        function exportBackupJSON() {
+            const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `shop_backup_${todayStr()}.json`;
+            a.click();
+            showToast('백업 파일(.json)이 저장되었습니다.');
+        }
+        function importBackupOrContact(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const ext = file.name.toLowerCase();
+            if (ext.endsWith('.vcf') || ext.endsWith('.csv')) {
+                handleContactImport(e);
+                return;
+            }
+            const r = new FileReader();
+            r.onload = () => {
+                try {
+                    const parsed = JSON.parse(r.result);
+                    appData = Object.assign(JSON.parse(JSON.stringify(defaultData)), parsed);
+                    saveData();
+                    refreshAllViews();
+                    showToast('백업 데이터가 복원되었습니다.');
+                } catch (err) {
+                    showToast('백업 파일(.json)을 읽는 중 오류가 발생했습니다.');
+                }
+            };
+            r.readAsText(file, 'utf-8');
+        }
+        function decodeQuotedPrintableUTF8(str) {
+            try {
+                const bytes = [];
+                str.replace(/=([0-9A-Fa-f]{2})|([\s\S])/g, (_, hex, ch) => {
+                    if (hex) bytes.push(parseInt(hex, 16));
+                    else {
+                        const enc = new TextEncoder().encode(ch);
+                        enc.forEach(b => bytes.push(b));
+                    }
+                });
+                return new TextDecoder('utf-8').decode(new Uint8Array(bytes));
+            } catch (e) { return str; }
+        }
+        function handleContactImport(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const r = new FileReader();
+            r.onload = () => {
+                try {
+                    let text = String(r.result || '').replace(/=\r?\n/g, '').replace(/\r?\n[ \t]/g, '');
+                    let added = 0;
+                    if (file.name.toLowerCase().endsWith('.vcf')) {
+                        const cards = text.split(/BEGIN:VCARD/i).slice(1);
+                        cards.forEach(card => {
+                            const telMatch = card.match(/(?:item\d+\.)?TEL[^:]*:([^\r\n]+)/i);
+                            if (!telMatch) return;
+                            const phone = telMatch[1].trim().replace(/^\+82\s*/, '0');
+                            const fnMatch = card.match(/(?:item\d+\.)?FN([^:]*):([^\r\n]+)/i);
+                            const nMatch = card.match(/(?:item\d+\.)?N([^:]*):([^\r\n]+)/i);
+                            let name = '';
+                            if (fnMatch) name = fnMatch[1].toUpperCase().includes('QUOTED-PRINTABLE') ? decodeQuotedPrintableUTF8(fnMatch[2]) : fnMatch[2].trim();
+                            else if (nMatch) name = (nMatch[1].toUpperCase().includes('QUOTED-PRINTABLE') ? decodeQuotedPrintableUTF8(nMatch[2]) : nMatch[2]).replace(/;/g, ' ').trim();
+                            const noteMatch = card.match(/NOTE([^:]*):([^\r\n]+)/i);
+                            const memo = noteMatch ? (noteMatch[1].toUpperCase().includes('QUOTED-PRINTABLE') ? decodeQuotedPrintableUTF8(noteMatch[2]) : noteMatch[2].trim()) : '';
+                            const key = normPhone(phone) || phone;
+                            if (!key) return;
+                            appData.customers[key] = { phone, name: name || phone, risk: memo.includes('단속') ? 'police' : memo.includes('주의') || memo.includes('블랙') ? 'black' : 'normal', memo };
+                            added++;
+                        });
+                    } else {
+                        text.split(/\r?\n/).forEach(line => {
+                            const [name, phone, memo] = line.split(',').map(s => (s || '').trim());
+                            if (!phone || !normPhone(phone)) return;
+                            const key = normPhone(phone);
+                            appData.customers[key] = { phone, name: name || phone, risk: 'normal', memo: memo || '' };
+                            added++;
+                        });
+                    }
+                    saveData();
+                    renderPhonebookTab();
+                    showToast(`연락처 ${added}건을 불러왔습니다.`);
+                } catch (err) {
+                    showToast('연락처 파일 오류: ' + err.message);
+                }
+            };
+            r.readAsText(file, 'utf-8');
+        }
+        function exportAllContactsVCF() {
+            const vcf = Object.values(appData.customers).map(c => {
+                const tag = c.risk === 'police' ? '[단속주의] ' : c.risk === 'black' ? '[블랙] ' : '';
+                return `BEGIN:VCARD\r\nVERSION:3.0\r\nFN:${tag}${c.name || c.phone}\r\nTEL;TYPE=CELL:${c.phone}\r\nNOTE:${c.memo || ''}\r\nEND:VCARD`;
+            }).join('\r\n');
+            const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'shop_customers.vcf';
+            a.click();
+            showToast('전체 연락처(.vcf)가 저장되었습니다.');
+        }
+
+        document.addEventListener('click', function (e) {
+            const listEl = document.getElementById('name-autocomplete-list');
+            const nameInput = document.getElementById('input-name');
+            if (listEl && nameInput && !listEl.contains(e.target) && e.target !== nameInput) listEl.classList.add('hidden');
+        });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+    </script>
 </body>
 </html>
