@@ -19,7 +19,7 @@
 <body class="bg-slate-100">
     <!-- ======================== 계산기 위장 화면 (갤럭시 기본 스타일) ======================== -->
     <div id="calculator-screen" class="min-h-screen flex items-center justify-center bg-[#f7f7f7] p-0 sm:p-4">
-        <div class="w-full max-w-sm min-h-screen sm:min-h-[700px] bg-[#fafafa] sm:rounded-[2.5rem] sm:shadow-xl sm:border sm:border-slate-200 flex flex-col justify-between px-5 pt-6 pb-8">
+        <div class="w-full max-w-sm min-h-screen sm:min-h-[700px] bg-[#fafafa] sm:rounded-[2.5rem] sm:shadow-xl sm:border sm:border-slate-200 flex flex-col justify-between px-5 pt-6 pb-8 relative z-10">
             <!-- 상단 아이콘 바 -->
             <div class="flex items-center justify-between text-slate-600 px-1">
                 <span class="text-xl" title="기록">◷</span>
@@ -67,6 +67,29 @@
             </div>
         </div>
     </div>
+    <script>
+        // 모바일(갤럭시 PWA/크롬)에서 onclick 무시 방지용 fallback 바인딩
+        (function () {
+            var screen = document.getElementById('calculator-screen');
+            if (!screen) return;
+            var buttons = screen.querySelectorAll('button');
+            buttons.forEach(function (btn) {
+                btn.style.pointerEvents = 'auto';
+                btn.addEventListener('touchend', function (e) {
+                    if (e.cancelable) e.preventDefault();
+                    var attr = btn.getAttribute('onclick');
+                    if (!attr) return;
+                    try {
+                        var m = attr.match(/^([a-zA-Z0-9_]+)\((.*)\)$/);
+                        if (m && typeof window[m[1]] === 'function') {
+                            var arg = m[2].replace(/^['"]|['"]$/g, '');
+                            window[m[1]](arg === '' ? undefined : arg);
+                        }
+                    } catch (err) {}
+                }, { passive: false });
+            });
+        })();
+    </script>
 
     <!-- ======================== 메인 매장 관리 앱 ======================== -->
     <div id="app-screen" style="display: none;" class="min-h-screen flex flex-col">
