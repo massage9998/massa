@@ -1510,6 +1510,13 @@
             if (detailEl) detailEl.classList.remove('hidden');
             showToast('도장 내역이 삭제되었습니다.');
         }
+        function updateStampField(id, idx, field, val) {
+            const m = appData.members.find(x => x.id === id);
+            if (!m || !m.stamps[idx]) return;
+            m.stamps[idx][field] = val;
+            saveData();
+            showToast('쿠폰 내역이 수정되었습니다.');
+        }
         function resetStamps(id) {
             const m = appData.members.find(x => x.id === id);
             if (!m) return;
@@ -1524,16 +1531,12 @@
             const td = todayStr();
             el.innerHTML = appData.members.map(m => {
                 const stampRows = m.stamps.length ? m.stamps.map((st, idx) => `
-                    <div class="flex items-center justify-between gap-2 py-1.5 px-2 border-b border-slate-100 last:border-0 text-[11px]">
-                        <div class="text-slate-700">
-                            <span class="font-bold text-indigo-600 mr-1">#${idx + 1}</span>
-                            <span class="font-mono text-slate-500">${st.date || '-'}</span>
-                            <span class="mx-1">·</span>
-                            <strong>${st.course || '-'}</strong>
-                            <span class="mx-1">·</span>
-                            <span>${st.staff || '-'}</span>
-                        </div>
-                        <button type="button" onclick="deleteStamp('${m.id}', ${idx})" class="text-rose-500 hover:text-rose-700 font-bold">삭제</button>
+                    <div class="flex items-center justify-between gap-1.5 py-1.5 px-1 border-b border-slate-100 last:border-0 text-[11px] flex-wrap sm:flex-nowrap">
+                        <span class="font-bold text-indigo-600 w-6">#${idx + 1}</span>
+                        <input type="date" value="${st.date || ''}" onchange="updateStampField('${m.id}', ${idx}, 'date', this.value)" class="px-1.5 py-0.5 rounded border border-slate-300 text-[11px]">
+                        <input type="text" value="${st.course || ''}" placeholder="코스명" onchange="updateStampField('${m.id}', ${idx}, 'course', this.value)" class="flex-1 min-w-[70px] px-1.5 py-0.5 rounded border border-slate-300 text-[11px]">
+                        <input type="text" value="${st.staff || ''}" placeholder="관리사" onchange="updateStampField('${m.id}', ${idx}, 'staff', this.value)" class="w-20 px-1.5 py-0.5 rounded border border-slate-300 text-[11px]">
+                        <button type="button" onclick="deleteStamp('${m.id}', ${idx})" class="text-rose-500 hover:text-rose-700 font-bold px-1 whitespace-nowrap">삭제</button>
                     </div>`).join('') : '<div class="py-2 text-center text-[11px] text-slate-400">적립된 도장 내역이 없습니다.</div>';
 
                 return `<div class="rounded-xl border border-slate-200 overflow-hidden">
@@ -1561,29 +1564,6 @@
                     </div>
                 </div>`;
             }).join('') || '<div class="text-xs text-slate-400 text-center py-6">등록된 쿠폰 회원이 없습니다.</div>';
-        }
-        function resetStamps(id) {
-            const m = appData.members.find(x => x.id === id);
-            if (!m) return;
-            m.stamps = [];
-            saveData();
-            renderCouponTab();
-            showToast('쿠폰이 리셋되었습니다.');
-        }
-        function renderCouponTab() {
-            const el = document.getElementById('member-list');
-            if (!el) return;
-            el.innerHTML = appData.members.map(m => `
-                <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2 flex-wrap">
-                    <div class="text-xs">
-                        <strong class="text-slate-800">${m.id}</strong> ${m.memo ? `(${m.memo})` : ''}
-                        <span class="ml-2 px-2 py-0.5 rounded-full ${m.stamps.length >= 10 ? 'bg-amber-100 text-amber-800 font-extrabold' : 'bg-indigo-50 text-indigo-700 font-bold'}">${m.stamps.length} / 10개</span>
-                    </div>
-                    <div class="flex gap-1.5">
-                        <button type="button" onclick="addStamp('${m.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">+1 도장</button>
-                        <button type="button" onclick="resetStamps('${m.id}')" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold">리셋</button>
-                    </div>
-                </div>`).join('') || '<div class="text-xs text-slate-400 text-center py-6">등록된 쿠폰 회원이 없습니다.</div>';
         }
 
         // ================= 정산 / 통계 =================
