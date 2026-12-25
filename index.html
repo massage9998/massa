@@ -10,11 +10,265 @@
     <link rel="icon" type="image/svg+xml" href="./icon.svg">
     <link rel="apple-touch-icon" href="./icon.svg">
     <link rel="manifest" href="./manifest.json">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 인터넷이 아예 없어도 디자인이 그대로 나오도록 필수 CSS를 파일 안에 직접 내장 -->
     <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+        }
+        button, input, select, textarea { font-family: inherit; }
+        button { cursor: pointer; }
+        .hidden { display: none !important; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        #calculator-screen button { touch-action: manipulation; }
+        #calculator-screen button { touch-action: manipulation; border: none; }
+
+        /* 레이아웃 유틸리티 */
+        .min-h-screen { min-height: 100vh; }
+        .flex { display: flex; }
+        .flex-1 { flex: 1 1 0%; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .items-end { align-items: flex-end; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-end { justify-content: flex-end; }
+        .grid { display: grid; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .gap-1 { gap: 0.25rem; }
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-5 { gap: 1.25rem; }
+        .space-y-1 > * + * { margin-top: 0.25rem; }
+        .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+
+        /* 크기 / 여백 */
+        .w-full { width: 100%; }
+        .max-w-sm { max-width: 24rem; }
+        .max-w-6xl { max-width: 72rem; }
+        .max-w-full { max-width: 100%; }
+        .min-w-\[180px\] { min-width: 180px; }
+        .min-w-\[540px\] { min-width: 540px; }
+        .min-w-\[760px\] { min-width: 760px; }
+        .w-4 { width: 1rem; } .h-4 { height: 1rem; }
+        .w-8 { width: 2rem; } .h-8 { height: 2rem; }
+        .w-12 { width: 3rem; } .w-14 { width: 3.5rem; } .w-16 { width: 4rem; }
+        .w-20 { width: 5rem; } .w-24 { width: 6rem; } .w-28 { width: 7rem; }
+        .w-\[2\.5px\] { width: 2.5px; } .h-11 { height: 2.75rem; } .h-6 { height: 1.5rem; } .h-2 { height: 0.5rem; } .h-full { height: 100%; }
+        .max-h-40 { max-height: 10rem; } .max-h-56 { max-height: 14rem; } .max-h-64 { max-height: 16rem; }
+        .max-h-72 { max-height: 18rem; } .max-h-\[500px\] { max-height: 500px; } .max-h-\[680px\] { max-height: 680px; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
+        .ml-0\.5 { margin-left: 0.125rem; } .ml-1 { margin-left: 0.25rem; } .ml-2 { margin-left: 0.5rem; }
+        .mt-0\.5 { margin-top: 0.125rem; } .mt-1 { margin-top: 0.25rem; }
+        .mb-0\.5 { margin-bottom: 0.125rem; } .mb-1 { margin-bottom: 0.25rem; } .mb-3 { margin-bottom: 0.75rem; }
+        .p-0 { padding: 0; } .p-2 { padding: 0.5rem; } .p-2\.5 { padding: 0.625rem; } .p-3 { padding: 0.75rem; } .p-4 { padding: 1rem; }
+        .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+        .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+        .pt-1 { padding-top: 0.25rem; } .pt-3 { padding-top: 0.75rem; } .pt-6 { padding-top: 1.5rem; }
+        .pb-8 { padding-bottom: 2rem; } .pb-10 { padding-bottom: 2.5rem; } .pr-1 { padding-right: 0.25rem; }
+
+        /* 위치 / 스크롤 / 정렬 */
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .fixed { position: fixed; }
+        .sticky { position: sticky; }
+        .top-0 { top: 0; } .top-full { top: 100%; } .bottom-5 { bottom: 1.25rem; }
+        .left-0 { left: 0; } .right-0 { right: 0; } .left-1\/2 { left: 50%; }
+        .-translate-x-1\/2 { transform: translateX(-50%); }
+        .z-10 { z-index: 10; } .z-20 { z-index: 20; } .z-30 { z-index: 30; } .z-50 { z-index: 50; }
+        .overflow-hidden { overflow: hidden; }
+        .overflow-x-auto { overflow-x: auto; }
+        .overflow-y-auto { overflow-y: auto; }
+        .text-left { text-align: left; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .block { display: block; }
+        .inline-block { display: inline-block; }
+        .aspect-square { aspect-ratio: 1 / 1; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .border-collapse { border-collapse: collapse; }
+        .cursor-pointer { cursor: pointer; }
+
+        /* 테두리 / 둥글기 / 그림자 */
+        .rounded { border-radius: 0.25rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-full { border-radius: 9999px; }
+        .border { border: 1px solid #cbd5e1; }
+        .border-0 { border-width: 0; }
+        .border-t { border-top: 1px solid #e2e8f0; }
+        .border-b { border-bottom: 1px solid #e2e8f0; }
+        .border-slate-100 { border-color: #f1f5f9; }
+        .border-slate-200 { border-color: #e2e8f0; }
+        .border-slate-300 { border-color: #cbd5e1; }
+        .border-slate-700 { border-color: #334155; }
+        .border-indigo-200 { border-color: #c7d2fe; }
+        .border-amber-200 { border-color: #fde68a; }
+        .border-amber-300 { border-color: #fcd34d; }
+        .border-emerald-200 { border-color: #a7f3d0; }
+        .border-rose-200 { border-color: #fecdd3; }
+        .border-rose-300 { border-color: #fda4af; }
+        .divide-y > * + * { border-top: 1px solid #e2e8f0; }
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.06); }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.1); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.12); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.12); }
+
+        /* 글꼴 크기 / 굵기 */
+        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+        .font-normal { font-weight: 400; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .text-\[10px\] { font-size: 10px; line-height: 1.3; }
+        .text-\[11px\] { font-size: 11px; line-height: 1.35; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .text-5xl { font-size: 3rem; line-height: 1; }
+        .leading-tight { line-height: 1.25; }
+        .tracking-tight { letter-spacing: -0.025em; }
+
+        /* 배경색 */
+        .bg-white { background-color: #ffffff; }
+        .bg-\[\#f7f7f7\] { background-color: #f7f7f7; }
+        .bg-\[\#fafafa\] { background-color: #fafafa; }
+        .bg-\[\#e6e6e6\] { background-color: #e6e6e6; }
+        .bg-\[\#22c55e\] { background-color: #22c55e; }
+        .bg-\[\#2eb85c\] { background-color: #2eb85c; }
+        .bg-slate-50 { background-color: #f8fafc; }
+        .bg-slate-50\/70 { background-color: rgba(248, 250, 252, 0.7); }
+        .bg-slate-100 { background-color: #f1f5f9; }
+        .bg-slate-200 { background-color: #e2e8f0; }
+        .bg-slate-700 { background-color: #334155; }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-indigo-50 { background-color: #eef2ff; }
+        .bg-indigo-100 { background-color: #e0e7ff; }
+        .bg-indigo-500 { background-color: #6366f1; }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-emerald-50 { background-color: #ecfdf5; }
+        .bg-emerald-100 { background-color: #d1fae5; }
+        .bg-emerald-600 { background-color: #059669; }
+        .bg-purple-50 { background-color: #faf5ff; }
+        .bg-purple-100 { background-color: #f3e8ff; }
+        .bg-sky-50 { background-color: #f0f9ff; }
+        .bg-sky-100 { background-color: #e0f2fe; }
+        .bg-sky-500 { background-color: #0ea5e9; }
+        .bg-amber-50 { background-color: #fffbeb; }
+        .bg-amber-50\/40 { background-color: rgba(255, 251, 235, 0.4); }
+        .bg-amber-50\/50 { background-color: rgba(255, 251, 235, 0.5); }
+        .bg-amber-100 { background-color: #fef3c7; }
+        .bg-amber-500 { background-color: #f59e0b; }
+        .bg-rose-50 { background-color: #fff1f2; }
+        .bg-rose-100 { background-color: #ffe4e6; }
+        .bg-rose-600 { background-color: #e11d48; }
+
+        /* 글자색 */
+        .text-white { color: #ffffff; }
+        .text-\[\#e05252\] { color: #e05252; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-slate-600 { color: #475569; }
+        .text-slate-700 { color: #334155; }
+        .text-slate-800 { color: #1e293b; }
+        .text-slate-900 { color: #0f172a; }
+        .text-indigo-600 { color: #4f46e5; }
+        .text-indigo-700 { color: #4338ca; }
+        .text-indigo-900 { color: #312e81; }
+        .text-emerald-600 { color: #059669; }
+        .text-emerald-700 { color: #047857; }
+        .text-emerald-800 { color: #065f46; }
+        .text-purple-700 { color: #7e22ce; }
+        .text-purple-800 { color: #6b21a8; }
+        .text-sky-700 { color: #0369a1; }
+        .text-sky-800 { color: #075985; }
+        .text-amber-600 { color: #d97706; }
+        .text-amber-700 { color: #b45309; }
+        .text-amber-800 { color: #92400e; }
+        .text-rose-600 { color: #e11d48; }
+        .text-rose-700 { color: #be123c; }
+        .text-rose-800 { color: #9f1239; }
+
+        /* 호버 / 액티브 / 애니메이션 */
+        .transition { transition: all 0.15s ease; }
+        .active\:scale-95:active { transform: scale(0.95); }
+        .hover\:bg-slate-50:hover { background-color: #f8fafc; }
+        .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+        .hover\:bg-slate-300:hover { background-color: #cbd5e1; }
+        .hover\:bg-slate-600:hover { background-color: #475569; }
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-\[\#dadada\]:hover { background-color: #dadada; }
+        .hover\:bg-\[\#259f4e\]:hover { background-color: #259f4e; }
+        .hover\:bg-indigo-50:hover { background-color: #eef2ff; }
+        .hover\:bg-indigo-50\/60:hover { background-color: rgba(238, 242, 255, 0.6); }
+        .hover\:bg-indigo-100:hover { background-color: #e0e7ff; }
+        .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+        .hover\:bg-emerald-100:hover { background-color: #d1fae5; }
+        .hover\:bg-sky-100:hover { background-color: #e0f2fe; }
+        .hover\:bg-amber-400:hover { background-color: #fbbf24; }
+        .hover\:bg-rose-500:hover { background-color: #f43f5e; }
+        .hover\:text-rose-600:hover { color: #e11d48; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+        .animate-pulse { animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+        /* 반응형 */
+        @media (min-width: 640px) {
+            .sm\:p-4 { padding: 1rem; }
+            .sm\:min-h-\[700px\] { min-height: 700px; }
+            .sm\:rounded-\[2\.5rem\] { border-radius: 2.5rem; }
+            .sm\:shadow-xl { box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.12); }
+            .sm\:border { border: 1px solid #e2e8f0; }
+            .sm\:border-slate-200 { border-color: #e2e8f0; }
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .sm\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        }
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        table { border-collapse: collapse; width: 100%; }
+        button { border: none; }
+        input[type="text"], input[type="number"], input[type="date"], input[type="month"], select {
+            background-color: #ffffff;
+            color: #1e293b;
+        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased">
@@ -1222,12 +1476,91 @@
             saveData();
             renderCouponTab();
         }
+        function toggleMemberDetail(id) {
+            const el = document.getElementById('member-detail-' + id);
+            if (el) el.classList.toggle('hidden');
+        }
         function addStamp(id) {
             const m = appData.members.find(x => x.id === id);
             if (!m) return;
-            m.stamps.push({ date: todayStr() });
+            m.stamps.push({ date: todayStr(), course: '직접적립', staff: '-' });
             saveData();
             renderCouponTab();
+        }
+        function addManualStamp(id) {
+            const m = appData.members.find(x => x.id === id);
+            if (!m) return;
+            const date = document.getElementById('st-date-' + id)?.value || todayStr();
+            const course = document.getElementById('st-course-' + id)?.value.trim() || '-';
+            const staff = document.getElementById('st-staff-' + id)?.value.trim() || '-';
+            m.stamps.push({ date, course, staff });
+            saveData();
+            renderCouponTab();
+            const detailEl = document.getElementById('member-detail-' + id);
+            if (detailEl) detailEl.classList.remove('hidden');
+            showToast('기존 쿠폰 내역이 추가되었습니다.');
+        }
+        function deleteStamp(id, idx) {
+            const m = appData.members.find(x => x.id === id);
+            if (!m) return;
+            m.stamps.splice(idx, 1);
+            saveData();
+            renderCouponTab();
+            const detailEl = document.getElementById('member-detail-' + id);
+            if (detailEl) detailEl.classList.remove('hidden');
+            showToast('도장 내역이 삭제되었습니다.');
+        }
+        function resetStamps(id) {
+            const m = appData.members.find(x => x.id === id);
+            if (!m) return;
+            m.stamps = [];
+            saveData();
+            renderCouponTab();
+            showToast('쿠폰이 리셋되었습니다.');
+        }
+        function renderCouponTab() {
+            const el = document.getElementById('member-list');
+            if (!el) return;
+            const td = todayStr();
+            el.innerHTML = appData.members.map(m => {
+                const stampRows = m.stamps.length ? m.stamps.map((st, idx) => `
+                    <div class="flex items-center justify-between gap-2 py-1.5 px-2 border-b border-slate-100 last:border-0 text-[11px]">
+                        <div class="text-slate-700">
+                            <span class="font-bold text-indigo-600 mr-1">#${idx + 1}</span>
+                            <span class="font-mono text-slate-500">${st.date || '-'}</span>
+                            <span class="mx-1">·</span>
+                            <strong>${st.course || '-'}</strong>
+                            <span class="mx-1">·</span>
+                            <span>${st.staff || '-'}</span>
+                        </div>
+                        <button type="button" onclick="deleteStamp('${m.id}', ${idx})" class="text-rose-500 hover:text-rose-700 font-bold">삭제</button>
+                    </div>`).join('') : '<div class="py-2 text-center text-[11px] text-slate-400">적립된 도장 내역이 없습니다.</div>';
+
+                return `<div class="rounded-xl border border-slate-200 overflow-hidden">
+                    <div class="p-3 flex items-center justify-between gap-2 flex-wrap bg-white">
+                        <div class="text-xs">
+                            <strong class="text-slate-800">${m.id}</strong> ${m.memo ? `(${m.memo})` : ''}
+                            <span class="ml-2 px-2 py-0.5 rounded-full ${m.stamps.length >= 10 ? 'bg-amber-100 text-amber-800 font-extrabold' : 'bg-indigo-50 text-indigo-700 font-bold'}">${m.stamps.length} / 10개</span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="toggleMemberDetail('${m.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold">내역 보기</button>
+                            <button type="button" onclick="addStamp('${m.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">+1 도장</button>
+                            <button type="button" onclick="resetStamps('${m.id}')" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold">리셋</button>
+                        </div>
+                    </div>
+                    <div id="member-detail-${m.id}" class="hidden bg-slate-50 border-t border-slate-200 p-2.5 space-y-2">
+                        <div class="bg-white rounded-lg border border-slate-200 max-h-48 overflow-y-auto px-2 py-1">
+                            ${stampRows}
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-1.5 pt-1">
+                            <input type="date" id="st-date-${m.id}" value="${td}" class="px-2 py-1 rounded-lg border border-slate-300 text-[11px]">
+                            <input type="text" id="st-course-${m.id}" placeholder="코스명 (예: 타이 60분)" class="px-2 py-1 rounded-lg border border-slate-300 text-[11px]">
+                            <input type="text" id="st-staff-${m.id}" placeholder="관리사 (예: 민지)" class="px-2 py-1 rounded-lg border border-slate-300 text-[11px]">
+                            <button type="button" onclick="addManualStamp('${m.id}')" class="py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold">기존 도장 추가</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('') || '<div class="text-xs text-slate-400 text-center py-6">등록된 쿠폰 회원이 없습니다.</div>';
         }
         function resetStamps(id) {
             const m = appData.members.find(x => x.id === id);
